@@ -38,15 +38,6 @@ header {
     margin-bottom: 40px;
 }
 
-.app-logo {
-    display: block;
-    width: 128px;
-    max-width: 35vw;
-    height: auto;
-    margin: 0 auto;
-    border-radius: 50%;
-}
-
 .lottery-logo {
     display: flex;
     justify-content: center;
