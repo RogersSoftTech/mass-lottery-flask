@@ -38,6 +38,15 @@ header {
     margin-bottom: 40px;
 }
 
+.app-logo {
+    display: block;
+    width: 128px;
+    max-width: 35vw;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 50%;
+}
+
 .lottery-logo {
     display: flex;
     justify-content: center;
@@ -393,6 +402,24 @@ footer {
     margin-top: 40px;
     color: #64748b;
     font-size: 0.9em;
+}
+
+.company-link {
+    display: inline-block;
+    margin-top: 16px;
+    border-radius: 50%;
+}
+
+.company-link img {
+    display: block;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+}
+
+.company-link:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 4px;
 }
 
 /* Responsive */
