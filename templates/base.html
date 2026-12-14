@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mass Lottery - Number Generator{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+    <link rel="icon" type="image/png" sizes="256x256" href="{{ url_for('static', filename='favicon.png', v=4) }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-180.png', v=4) }}">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+    <div class="container">
+{% block content %}{% endblock %}
+        <footer>
+            <p>Remember, lottery numbers are random. Play responsibly! 🍀</p>
+            <nav class="footer-links" aria-label="Site">
+                <a href="{{ url_for('privacy') }}">Privacy</a>
+                {% if analytics_measurement_id %}
+                <button type="button" class="link-button" data-consent-settings>Cookie settings</button>
+                {% endif %}
+            </nav>
+            <a class="company-link" href="https://rogers-soft-tech.com" target="_blank" rel="noopener noreferrer">
+                <img src="{{ url_for('static', filename='rogers-soft-tech.png') }}" alt="Visit Rogers Soft Tech" width="88" height="88">
+            </a>
+        </footer>
+    </div>
+
+    {% if analytics_measurement_id %}
+    <div id="consent-banner" class="consent-banner" role="region" aria-label="Cookie consent" hidden>
+        <p>
+            May we use Google Analytics cookies to count visits and see how the site is used?
+            Nothing is loaded unless you accept. <a href="{{ url_for('privacy') }}">Privacy details</a>
+        </p>
+        <div class="consent-actions">
+            <button type="button" class="consent-btn" id="consent-accept">Accept</button>
+            <button type="button" class="consent-btn" id="consent-decline">Decline</button>
+        </div>
+    </div>
+    {% endif %}
+
+    {% block scripts %}{% endblock %}
+    {% if analytics_measurement_id %}
+    <script src="{{ url_for('static', filename='consent.js') }}" data-measurement-id="{{ analytics_measurement_id }}"></script>
+    {% endif %}
+</body>
+</html>

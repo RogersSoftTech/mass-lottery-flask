@@ -413,6 +413,113 @@ footer {
     outline-offset: 4px;
 }
 
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.footer-links a,
+.link-button {
+    padding: 4px;
+    border: 0;
+    background: none;
+    color: #a5b4fc;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.footer-links a:focus-visible,
+.link-button:focus-visible,
+.consent-btn:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 2px;
+}
+
+/* Cookie consent banner */
+.consent-banner {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.consent-banner[hidden] {
+    display: none;
+}
+
+.consent-banner p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.consent-banner a {
+    color: #a5b4fc;
+}
+
+.consent-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* Accept and Decline share one style so neither is easier to pick. */
+.consent-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1px solid #a5b4fc;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-color);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.consent-btn:hover {
+    background: rgba(165, 180, 252, 0.15);
+}
+
+/* Privacy page */
+.privacy h2 {
+    margin: 24px 0 8px;
+    font-size: 1.2em;
+}
+
+.privacy h2:first-child {
+    margin-top: 0;
+}
+
+.privacy p,
+.privacy li {
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+.privacy ul {
+    padding-left: 20px;
+}
+
+.privacy a,
+header .subtitle a {
+    color: #a5b4fc;
+}
+
+.privacy .consent-btn {
+    flex: none;
+    margin-top: 8px;
+}
+
 /* Responsive */
 @media (max-width: 600px) {
     header h1 {

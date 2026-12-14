@@ -67,6 +67,19 @@ does not show an install prompt, use its menu to install the app or add it to yo
 home screen. On iPhone and iPad, use Safari's Share menu and select **Add to Home
 Screen**. Number generation requires a connection to the server.
 
+## Analytics and privacy
+
+Google Analytics 4 loads only when `ANALYTICS_MEASUREMENT_ID` is set to a GA4
+ID (`G-...`) and the visitor clicks **Accept** in the cookie banner. Leave it
+unset for local development. See
+[docs/adr/0001-ga4-analytics-with-consent.md](docs/adr/0001-ga4-analytics-with-consent.md)
+for the decision and the setup runbook. Run the tests with:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests
+```
+
 ## API Endpoints
 
 ### GET /

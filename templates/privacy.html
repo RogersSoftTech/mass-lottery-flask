@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy - Mass Lottery{% endblock %}
+
+{% block content %}
+        <header>
+            <h1>Privacy</h1>
+            <p class="subtitle"><a href="{{ url_for('index') }}">Back to the number generator</a></p>
+        </header>
+
+        <main class="privacy">
+            <h2>What we collect</h2>
+            <p>
+                The number generator does not ask for your name, email, or any account details,
+                and the numbers you generate are not stored.
+            </p>
+            <p>
+                If you accept analytics cookies, we use <strong>Google Analytics 4</strong> to count
+                visits and see how the site is used. Google Analytics collects the pages you view,
+                how you reached the site (for example, a link from LinkedIn or another site, including
+                campaign tags in that link), your approximate location, and your device and browser type.
+                It sets first-party cookies (named <code>_ga</code> and <code>_ga_&lt;ID&gt;</code>) to
+                tell visits apart. Google Analytics does not record full IP addresses.
+            </p>
+
+            <h2>What we don't do</h2>
+            <ul>
+                <li>No Google script loads until you click <strong>Accept</strong>.</li>
+                <li>Google signals is turned off, so no data is linked to Google accounts.</li>
+                <li>No advertising or ad personalization.</li>
+                <li>We don't sell your data.</li>
+            </ul>
+
+            <h2>How long it's kept</h2>
+            <p>
+                Analytics data is kept for <strong>2 months</strong> and then deleted by Google Analytics.
+            </p>
+
+            <h2>How to withdraw consent</h2>
+            <p>
+                You can change your choice at any time with <strong>Cookie settings</strong> at the bottom
+                of every page. Choosing <strong>Decline</strong> stops analytics and deletes the Google
+                Analytics cookies from this site. Clearing this site's data in your browser also resets
+                your choice.
+            </p>
+            {% if analytics_measurement_id %}
+            <p><button type="button" class="consent-btn" data-consent-settings>Change cookie settings</button></p>
+            {% endif %}
+
+            <h2>Contact</h2>
+            <p>
+                Questions about this page can be sent through
+                <a href="https://rogers-soft-tech.com" target="_blank" rel="noopener noreferrer">Rogers Soft Tech</a>.
+            </p>
+        </main>
+{% endblock %}
