@@ -1,10 +1,44 @@
 from flask import Flask, render_template, jsonify, request
 from flask_cors import CORS
+import logging
+import os
+import re
 import secrets
 import random
 
 app = Flask(__name__)
 CORS(app)
+
+# Google Analytics 4. The measurement ID is read from the environment on each
+# request so it can be changed in the host's settings without a code change.
+# Only GA4 web stream IDs (G-...) are accepted; Tag Manager (GTM-...) IDs and
+# anything else are ignored so nothing unexpected is written into the page.
+MEASUREMENT_ID_PATTERN = re.compile(r'^G-[A-Z0-9]{4,20}$')
+
+# Path prefixes that must never load analytics (admin or signed-in areas).
+# The app has none today; add them here if it ever does.
+ANALYTICS_EXCLUDED_PREFIXES = ('/admin',)
+
+
+def get_measurement_id():
+    """Return the GA4 measurement ID from ANALYTICS_MEASUREMENT_ID, or '' if unset or invalid."""
+    value = os.environ.get('ANALYTICS_MEASUREMENT_ID', '').strip().upper()
+    if not value:
+        return ''
+    if not MEASUREMENT_ID_PATTERN.match(value):
+        logging.getLogger(__name__).warning(
+            'Ignoring ANALYTICS_MEASUREMENT_ID: expected a GA4 ID like G-XXXXXXXXXX')
+        return ''
+    return value
+
+
+@app.context_processor
+def inject_analytics():
+    """Make the measurement ID available to templates; empty means load nothing."""
+    measurement_id = get_measurement_id()
+    if request.path.startswith(ANALYTICS_EXCLUDED_PREFIXES):
+        measurement_id = ''
+    return {'analytics_measurement_id': measurement_id}
 
 # Lottery configurations - all Massachusetts lottery games
 LOTTERY_CONFIGS = {
@@ -180,6 +214,11 @@ def generate_numbers(min_num, max_num, count, consecutive_pairs=0, allow_duplica
 def index():
     """Serve the main page"""
     return render_template('index.html')
+
+@app.route('/privacy')
+def privacy():
+    """Serve the privacy page"""
+    return render_template('privacy.html')
 
 @app.route('/api/lottery', methods=['POST'])
 def generate_lottery():
