@@ -1,10 +1,14 @@
 from flask import Flask, render_template, jsonify, request
 from flask_cors import CORS
 import logging
+import mimetypes
 import os
 import re
 import secrets
 import random
+
+# Set explicitly because the default comes from the Python version and host OS.
+mimetypes.add_type('application/manifest+json', '.webmanifest')
 
 app = Flask(__name__)
 CORS(app)

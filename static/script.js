@@ -1,7 +1,7 @@
 let installPrompt = null;
 
 window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault();
+    // Don't call preventDefault(): it would stop Android Chrome's own install offer.
     installPrompt = event;
 });
 
