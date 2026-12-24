@@ -1,3 +1,4 @@
+import re
 import struct
 from urllib.parse import urljoin
 
@@ -43,14 +44,30 @@ def test_manifest_fields(manifest):
 
 def test_manifest_icon_set(manifest):
     icons = {(icon['sizes'], icon['purpose']) for icon in manifest['icons']}
-    assert icons == {('192x192', 'any'), ('512x512', 'any'), ('512x512', 'maskable')}
+    assert icons == {('192x192', 'any'), ('512x512', 'any'),
+                     ('192x192', 'maskable'), ('512x512', 'maskable')}
+
+
+def assert_png(client, url, sizes):
+    response = client.get(url)
+    assert response.status_code == 200, url
+    assert response.mimetype == 'image/png', url
+    # PNG width and height are the first two fields of the IHDR chunk.
+    width, height = struct.unpack('>II', response.data[16:24])
+    assert f'{width}x{height}' == sizes, url
 
 
 def test_every_icon_is_served_at_its_declared_size(client, manifest):
     for icon in manifest['icons']:
-        response = client.get(urljoin(MANIFEST_URL, icon['src']))
-        assert response.status_code == 200, icon['src']
-        assert response.mimetype == 'image/png', icon['src']
-        # PNG width and height are the first two fields of the IHDR chunk.
-        width, height = struct.unpack('>II', response.data[16:24])
-        assert f'{width}x{height}' == icon['sizes'], icon['src']
+        assert_png(client, urljoin(MANIFEST_URL, icon['src']), icon['sizes'])
+
+
+@pytest.mark.parametrize('path', ['/', '/privacy'])
+def test_page_icons_are_served_at_their_declared_size(client, path):
+    html = client.get(path).get_data(as_text=True)
+    links = re.findall(
+        r'<link rel="(icon|apple-touch-icon)"[^>]*sizes="(\w+)" href="([^"]+)">', html)
+    assert [(rel, sizes) for rel, sizes, _ in links] == [
+        ('icon', '16x16'), ('icon', '32x32'), ('icon', '48x48'), ('apple-touch-icon', '180x180')]
+    for _, sizes, url in links:
+        assert_png(client, url, sizes)
